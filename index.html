@@ -15,7 +15,7 @@ layout: default
         </nav>
     </header>
 
-    <!-- Стили: кнопка в правом нижнем углу и зазоры между фотографиями -->
+    <!-- Стили: кнопка, зазоры и адаптация просмотрщика под мобильные -->
     <style>
         .hero-banner {
             position: relative;
@@ -80,6 +80,28 @@ layout: default
             background-size: cover !important;
         }
 
+        /* Адаптация просмотрщика (Poptrox) для сенсорных экранов */
+        .poptrox-popup {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: pan-y pinch-zoom;
+        }
+        .poptrox-popup .nav-previous,
+        .poptrox-popup .nav-next {
+            opacity: 0.7 !important;
+            width: 25% !important;
+            height: 100% !important;
+            top: 0 !important;
+            margin: 0 !important;
+            display: block !important;
+        }
+        .poptrox-popup .nav-previous { left: 0 !important; }
+        .poptrox-popup .nav-next { right: 0 !important; }
+        .poptrox-popup .closer {
+            opacity: 1 !important;
+            display: block !important;
+            z-index: 999999 !important;
+        }
+
         /* Адаптация для мобильных устройств */
         @media screen and (max-width: 480px) {
             .hero-banner {
@@ -111,7 +133,7 @@ layout: default
         </a>
     </section>
 
-    <!-- Main (Галерея с сохранением свайпа и легкого закрытия) -->
+    <!-- Main (Галерея фотографий) -->
     <div id="main">
         {% for file in site.static_files %}
             {% assign lowercase_name = file.name | downcase %}
@@ -162,3 +184,63 @@ layout: default
     </footer>
 
 </div>
+
+<!-- Скрипт свайпов и быстрого закрытия для мобильных -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let touchstartX = 0;
+    let touchstartY = 0;
+
+    document.addEventListener('touchstart', function(e) {
+        if (e.touches.length === 1) {
+            touchstartX = e.touches.clientX;
+            touchstartY = e.touches.clientY;
+        }
+    }, { passive: true });
+
+    document.addEventListener('touchend', function(e) {
+        if (e.changedTouches.length === 1) {
+            let touchendX = e.changedTouches.clientX;
+            let touchendY = e.changedTouches.clientY;
+            
+            let diffX = touchendX - touchstartX;
+            let diffY = touchendY - touchstartY;
+
+            let popup = document.querySelector('.poptrox-popup');
+            if (popup && popup.offsetWidth > 0 && popup.offsetHeight > 0) {
+                // Горизонтальный свайп (влево / вправо)
+                if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX < 0) {
+                        let nextBtn = popup.querySelector('.nav-next');
+                        if (nextBtn) nextBtn.click();
+                    } else {
+                        let prevBtn = popup.querySelector('.nav-previous');
+                        if (prevBtn) prevBtn.click();
+                    }
+                } 
+                // Вертикальный свайп (вверх / вниз) -> Закрыть просмотр
+                else if (Math.abs(diffY) > 50 && Math.abs(diffY) > Math.abs(diffX)) {
+                    let closer = popup.querySelector('.closer');
+                    if (closer) {
+                        closer.click();
+                    } else {
+                        let overlay = document.querySelector('.poptrox-overlay');
+                        if (overlay) overlay.click();
+                    }
+                }
+            }
+        }
+    }, { passive: true });
+
+    // Закрытие при касании фонового затемнения
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('poptrox-overlay')) {
+            let popup = document.querySelector('.poptrox-popup');
+            if (popup) {
+                let closer = popup.querySelector('.closer');
+                if (closer) closer.click();
+            }
+        }
+    });
+});
+</script>
