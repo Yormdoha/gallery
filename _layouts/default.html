@@ -29,14 +29,11 @@
             closeOnVerticalDrag: true,
 
             showAnimationDuration: 350,
-            hideAnimationDuration: 300,
-
-            zoom: true
+            hideAnimationDuration: 300
         });
 
         lightbox.init();
 
-        // Компактная кнопка масштабирования
         lightbox.on('uiRegister', function() {
             lightbox.pswp.ui.registerElement({
                 name: 'custom-zoom',
@@ -44,36 +41,67 @@
                 isButton: true,
                 title: 'Увеличить фотографию',
                 html: '<span class="custom-zoom-icon">+</span>',
+
                 onClick: (event, el, pswp) => {
-                    if (pswp.currSlide && pswp.currSlide.isZoomedIn) {
+                    const slide = pswp.currSlide;
+
+                    if (!slide) return;
+
+                    if (slide.isZoomedIn) {
                         pswp.zoomTo(
-                            pswp.currSlide.zoomLevels.initial,
-                            { x: pswp.viewportSize.x / 2, y: pswp.viewportSize.y / 2 },
+                            slide.zoomLevels.initial,
+                            {
+                                x: pswp.viewportSize.x / 2,
+                                y: pswp.viewportSize.y / 2
+                            },
                             300
                         );
+
+                        el.querySelector('.custom-zoom-icon').textContent = '+';
                     } else {
                         pswp.zoomTo(
-                            pswp.currSlide.zoomLevels.secondary,
-                            { x: pswp.viewportSize.x / 2, y: pswp.viewportSize.y / 2 },
+                            slide.zoomLevels.secondary,
+                            {
+                                x: pswp.viewportSize.x / 2,
+                                y: pswp.viewportSize.y / 2
+                            },
                             300
                         );
+
+                        el.querySelector('.custom-zoom-icon').textContent = '−';
                     }
                 }
             });
         });
+
+        lightbox.on('change', function() {
+            const button = lightbox.pswp?.element?.querySelector(
+                '.pswp__button--custom-zoom .custom-zoom-icon'
+            );
+
+            if (button) button.textContent = '+';
+        });
     </script>
 
     <style>
+        /* Скрываем стандартную большую лупу */
+        .pswp__button--zoom {
+            display: none !important;
+        }
+
+        /* Наша компактная кнопка */
         .pswp__button--custom-zoom {
-            width: 38px !important;
-            height: 38px !important;
+            display: block !important;
+            width: 36px !important;
+            height: 36px !important;
             margin: 8px 8px 0 0 !important;
             padding: 0 !important;
             border: none !important;
             border-radius: 50% !important;
             background: rgba(0, 0, 0, 0.18) !important;
             opacity: 0.65;
-            transition: opacity 0.2s ease, background 0.2s ease;
+            transition: opacity 0.2s ease,
+                        background 0.2s ease;
         }
 
         .pswp__button--custom-zoom:hover {
@@ -83,10 +111,10 @@
 
         .custom-zoom-icon {
             display: block;
-            color: white;
-            font-size: 23px;
+            color: #fff;
+            font-size: 22px;
             font-weight: 300;
-            line-height: 38px;
+            line-height: 36px;
             text-align: center;
         }
 
