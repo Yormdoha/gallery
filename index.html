@@ -2,20 +2,25 @@
 layout: default
 ---
 
-<!-- Wrapper -->
 <div id="wrapper">
 
-    <!-- Header (Шапка сайта) -->
+    <!-- Шапка сайта -->
     <header id="header">
-        <h1><a href="{{ site.baseurl }}/"><strong>{{ site.header.title }}</strong> {{ site.header.subtitle }}</a></h1>
+        <h1>
+            <a href="{{ site.baseurl }}/">
+                <strong>{{ site.header.title }}</strong>
+                {{ site.header.subtitle }}
+            </a>
+        </h1>
         <nav>
             <ul>
-                <li><a href="#footer" class="icon fa-info-circle">О нас</a></li>
+                <li>
+                    <a href="#footer" class="icon fa-info-circle">О нас</a>
+                </li>
             </ul>
         </nav>
     </header>
 
-    <!-- Стили баннера, кнопки и легких отступов между фото -->
     <style>
         .hero-banner {
             position: relative;
@@ -38,7 +43,6 @@ layout: default
             text-align: center;
         }
 
-        /* Кнопка в правом нижнем углу баннера */
         .btn-gdrive-corner {
             position: absolute;
             bottom: 20px;
@@ -60,96 +64,147 @@ layout: default
             transform: scale(1.03);
         }
 
-        /* Небольшой зазор между блоками фотографий */
         #main article.thumb {
             margin: 6px !important;
         }
 
-        /* Фокусировка кадрирования (чтобы не срезать верх фото) */
         article.thumb > .image {
             background-position: center 15% !important;
             background-size: cover !important;
         }
 
-        /* Мобильная адаптация */
+        /* Адаптация мобильных устройств */
         @media screen and (max-width: 480px) {
             .hero-banner {
                 min-height: 300px;
             }
+
             .btn-gdrive-corner {
                 bottom: 12px;
                 right: 12px;
                 padding: 8px 14px;
                 font-size: 0.85em;
             }
+
             #main article.thumb {
                 margin: 4px !important;
             }
         }
     </style>
 
-    <!-- Главный баннер-обложка -->
+    <!-- Главная обложка -->
     <section class="hero-banner">
-        <img src="{{ site.baseurl }}/images/fulls/cover.jpeg" onerror="this.src='{{ site.baseurl }}/images/fulls/cover.jpg'" alt="Cover" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; filter: brightness(0.6);" />
-        
+
+        <img
+            src="{{ site.baseurl }}/images/fulls/cover.jpeg"
+            onerror="this.src='{{ site.baseurl }}/images/fulls/cover.jpg'"
+            alt="Cover"
+            style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.6);"
+        />
+
         <div class="hero-content">
-            <h1 style="font-size: 2.5em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 10px rgba(0,0,0,0.9);">{{ site.title }}</h1>
-            <p style="font-size: 1.2em; margin: 0; color: #f0f0f0; text-shadow: 1px 1px 8px rgba(0,0,0,0.9);">{{ site.bio }}</p>
+            <h1 style="font-size:2.5em; margin-bottom:0.3em; color:#ffffff; text-shadow:2px 2px 10px rgba(0,0,0,0.9);">
+                {{ site.title }}
+            </h1>
+
+            <p style="font-size:1.2em; margin:0; color:#f0f0f0; text-shadow:1px 1px 8px rgba(0,0,0,0.9);">
+                {{ site.bio }}
+            </p>
         </div>
 
-        <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" class="btn-gdrive-corner">
+        <a
+            href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gdrive-corner"
+        >
             📥 Скачать все фото
         </a>
+
     </section>
 
-    <!-- Main (Галерея с оригинальным механизмом просмотрщика) -->
+    <!-- Галерея PhotoSwipe -->
     <div id="main">
+
         {% for file in site.static_files %}
             {% assign lowercase_name = file.name | downcase %}
+
             {% if file.path contains 'fulls' and lowercase_name != 'cover.jpeg' and lowercase_name != 'cover.jpg' and lowercase_name != 'cover.png' %}
+
                 {% assign filename = file.name | split: '.' | first %}
+
                 <article class="thumb">
-                    <a href="{{ site.baseurl }}{{ file.path }}" class="image"><img src="{{ site.baseurl }}/images/thumbs/{{ file.name }}" alt="" data-name="{{ file.name }}" /></a>
+
+                    <a
+                        href="{{ site.baseurl }}{{ file.path }}"
+                        class="image"
+                        data-pswp-width="600"
+                        data-pswp-height="899"
+                    >
+
+                        <img
+                            src="{{ site.baseurl }}/images/thumbs/{{ file.name }}"
+                            alt="{{ filename }}"
+                            data-name="{{ file.name }}"
+                        />
+
+                    </a>
+
                     <h2>{{ filename }}</h2>
                     <p></p>
+
                 </article>
+
             {% endif %}
         {% endfor %}
+
     </div>
 
-    <!-- Footer (Нижнее меню) -->
+    <!-- Подвал -->
     <footer id="footer" class="panel">
+
         <div class="inner split">
+
             <div>
+
                 <section>
                     <h2>{{ site.footer.name }}</h2>
                     <p>{{ site.footer.bio }}</p>
                     <p>{{ site.footer.github }}</p>
                 </section>
+
                 <section>
                     <h2>Наш Telegram:</h2>
+
                     <ul class="icons">
+
                         {% if site.social_urls.telegram %}
                             <li>
-                                <a href="{{ site.social_urls.telegram }}" class="icon fa-paper-plane" target="_blank">
+                                <a href="{{ site.social_urls.telegram }}" class="icon fa-paper-plane" target="_blank" rel="noopener noreferrer">
                                     <span class="label">Telegram</span>
                                 </a>
                             </li>
                         {% endif %}
+
                         {% if site.social_urls.instagram %}
                             <li>
-                                <a href="{{ site.social_urls.instagram }}" class="icon fa-instagram" target="_blank">
+                                <a href="{{ site.social_urls.instagram }}" class="icon fa-instagram" target="_blank" rel="noopener noreferrer">
                                     <span class="label">Instagram</span>
                                 </a>
                             </li>
                         {% endif %}
+
                     </ul>
                 </section>
+
                 <p class="copyright">
                     &copy; {{ site.author }}
                 </p>
+
             </div>
+
         </div>
+
     </footer>
 
 </div>
