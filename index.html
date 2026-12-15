@@ -4,7 +4,7 @@ layout: default
 
 <div id="wrapper">
 
-    <!-- Шапка сайта -->
+    <!-- ШАПКА -->
     <header id="header">
         <h1>
             <a href="{{ site.baseurl }}/">
@@ -22,11 +22,12 @@ layout: default
         </nav>
     </header>
 
+
     <style>
 
-        /* =========================
-           ГЛАВНЫЙ БАННЕР
-        ========================= */
+        /* ==========================
+           БАННЕР
+        ========================== */
 
         .hero-banner {
             position: relative;
@@ -73,9 +74,9 @@ layout: default
         }
 
 
-        /* =========================
+        /* ==========================
            ГАЛЕРЕЯ
-        ========================= */
+        ========================== */
 
         #wrapper {
             width: 100% !important;
@@ -86,32 +87,26 @@ layout: default
             display: grid !important;
             grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
             gap: 12px !important;
-
             width: 100% !important;
             max-width: none !important;
-
             padding: 0 !important;
             margin: 0 !important;
-
             position: relative !important;
         }
 
         #main article.thumb {
             width: 100% !important;
             min-width: 0 !important;
-
             margin: 0 !important;
             padding: 0 !important;
-
             float: none !important;
             position: relative !important;
             left: auto !important;
             top: auto !important;
-
             transform: none !important;
         }
 
-        /* Обложки фотографий */
+        /* Обложки */
 
         #main article.thumb > .image {
             display: block;
@@ -128,23 +123,21 @@ layout: default
             object-fit: cover;
         }
 
-        /* Названия фотографий */
-
         #main article.thumb h2 {
             font-size: 0.9em;
         }
 
 
-        /* =========================
+        /* ==========================
            PHOTOSWIPE
-        ========================= */
+        ========================== */
 
         .pswp {
             --pswp-bg: #000000;
             --pswp-root-z-index: 100000;
         }
 
-        /* Фотография без искажения */
+        /* Не искажаем оригиналы */
 
         .pswp__img {
             object-fit: contain !important;
@@ -154,24 +147,21 @@ layout: default
 
         .pswp__button--zoom {
             position: relative !important;
-
-            width: 52px !important;
-            height: 52px !important;
-
+            width: 42px !important;
+            height: 42px !important;
             margin: 8px !important;
 
+            border: none !important;
+            outline: none !important;
             border-radius: 50% !important;
 
-            background-color: rgba(40,40,40,0.85) !important;
-
-            border: 2px solid #ffffff !important;
-
-            box-shadow: 0 3px 12px rgba(0,0,0,0.7) !important;
+            background: rgba(0,0,0,0.25) !important;
+            box-shadow: none !important;
 
             opacity: 1 !important;
         }
 
-        /* Значок плюс */
+        /* Плюс */
 
         .pswp__button--zoom::after {
             content: "+" !important;
@@ -184,36 +174,35 @@ layout: default
             justify-content: center;
 
             color: #ffffff !important;
-
             font-family: Arial, sans-serif !important;
-            font-size: 36px !important;
-            font-weight: bold !important;
+            font-size: 29px !important;
+            font-weight: normal !important;
 
-            line-height: 1 !important;
-
-            text-shadow: 0 1px 5px #000000;
+            line-height: 1;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.9);
         }
 
-        /* Значок минус при увеличении */
+        /* Минус при увеличении */
 
         .pswp--zoomed-in .pswp__button--zoom::after {
             content: "−" !important;
+            font-size: 30px !important;
         }
 
-        /* Убираем стандартную иконку */
+        /* Скрываем стандартную иконку */
 
         .pswp__button--zoom svg {
             opacity: 0 !important;
         }
 
         .pswp__button--zoom:hover {
-            background-color: rgba(100,100,100,0.95) !important;
+            background: rgba(0,0,0,0.45) !important;
         }
 
 
-        /* =========================
+        /* ==========================
            ПЛАНШЕТЫ
-        ========================= */
+        ========================== */
 
         @media screen and (max-width: 1000px) {
 
@@ -224,9 +213,9 @@ layout: default
         }
 
 
-        /* =========================
+        /* ==========================
            ТЕЛЕФОНЫ
-        ========================= */
+        ========================== */
 
         @media screen and (max-width: 480px) {
 
@@ -237,7 +226,6 @@ layout: default
             .btn-gdrive-corner {
                 bottom: 12px;
                 right: 12px;
-
                 padding: 8px 14px;
                 font-size: 0.85em;
             }
@@ -252,8 +240,8 @@ layout: default
             }
 
             .pswp__button--zoom {
-                width: 48px !important;
-                height: 48px !important;
+                width: 40px !important;
+                height: 40px !important;
             }
 
         }
@@ -261,9 +249,9 @@ layout: default
     </style>
 
 
-    <!-- =========================
+    <!-- ==========================
          ГЛАВНАЯ ОБЛОЖКА
-    ========================= -->
+    ========================== -->
 
     <section class="hero-banner">
 
@@ -316,9 +304,9 @@ layout: default
     </section>
 
 
-    <!-- =========================
+    <!-- ==========================
          ГАЛЕРЕЯ ФОТОГРАФИЙ
-    ========================= -->
+    ========================== -->
 
     <div id="main">
 
@@ -335,8 +323,23 @@ layout: default
                     <a
                         href="{{ site.baseurl }}{{ file.path }}"
                         class="image"
-                        data-pswp-width="600"
-                        data-pswp-height="899"
+
+                        {% if lowercase_name == 'photo_01.jpeg' or lowercase_name == 'photo_02.jpeg' or lowercase_name == 'photo_04.jpeg' or lowercase_name == 'photo_05.jpeg' %}
+
+                            data-pswp-width="600"
+                            data-pswp-height="899"
+
+                        {% elsif lowercase_name == 'photo_03.jpeg' or lowercase_name == 'photo_06.jpeg' or lowercase_name == 'photo_07.jpeg' %}
+
+                            data-pswp-width="600"
+                            data-pswp-height="400"
+
+                        {% else %}
+
+                            data-pswp-width="600"
+                            data-pswp-height="899"
+
+                        {% endif %}
                     >
 
                         <img
@@ -360,9 +363,9 @@ layout: default
     </div>
 
 
-    <!-- =========================
+    <!-- ==========================
          ПОДВАЛ
-    ========================= -->
+    ========================== -->
 
     <footer id="footer" class="panel">
 
