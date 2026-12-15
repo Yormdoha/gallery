@@ -11,7 +11,7 @@ layout: default
         <link rel="icon" href="./assets/cam.png" type="image/png">
         <nav>
             <ul>
-                <li><a href="#footer" class="icon fa-info-circle">About</a></li>
+                <li><a href="#footer" class="icon fa-info-circle">О нас</a></li>
             </ul>
         </nav>
     </header>
@@ -41,33 +41,19 @@ layout: default
                     <p>{{ site.footer.github }}</p>
                 </section>
                 <section>
-                    <h2>Follow me on ...</h2>
+                    <h2>Наш Telegram:</h2>
                     <ul class="icons">
-                        {% if site.social_urls.github %}
+                        {% if site.social_urls.telegram %}
                             <li>
-                                <a href="{{ site.social_urls.github }}" class="icon fa-github">
-                                    <span class="label">GitHub</span>
-                                </a>
-                            </li>
-                        {% endif %}
-                        {% if site.social_urls.twitter %}
-                            <li>
-                                <a href="{{ site.social_urls.twitter }}" class="icon fa-twitter">
-                                    <span class="label">Twitter</span>
+                                <a href="{{ site.social_urls.telegram }}" class="icon fa-paper-plane" target="_blank">
+                                    <span class="label">Telegram</span>
                                 </a>
                             </li>
                         {% endif %}
                         {% if site.social_urls.instagram %}
                             <li>
-                                <a href="{{ site.social_urls.instagram }}" class="icon fa-instagram">
+                                <a href="{{ site.social_urls.instagram }}" class="icon fa-instagram" target="_blank">
                                     <span class="label">Instagram</span>
-                                </a>
-                            </li>
-                        {% endif %}
-                        {% if site.social_urls.linkedin %}
-                            <li>
-                                <a href="{{ site.social_urls.linkedin }}" class="icon fa-linkedin">
-                                    <span class="label">LinkedIn</span>
                                 </a>
                             </li>
                         {% endif %}
