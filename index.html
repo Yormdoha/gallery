@@ -3,7 +3,7 @@ layout: default
 ---
 
 <!-- Большое заглавное фото-баннер -->
-<section class="hero-banner" style="position: relative; width: 100%; min-height: 480px; background: url('{{ site.baseurl }}/images/fulls/cover.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; margin-bottom: 2.5em; border-radius: 8px; box-shadow: inset 0 0 0 2000px rgba(0,0,0,0.35);">
+<section class="hero-banner" style="position: relative; width: 100%; min-height: 480px; background: url('{{ site.baseurl }}/images/fulls/cover.jpeg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; margin-bottom: 2.5em; border-radius: 8px; box-shadow: inset 0 0 0 2000px rgba(0,0,0,0.35);">
     <div style="padding: 30px; max-width: 800px;">
         <h1 style="font-size: 2.8em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 10px rgba(0,0,0,0.8);">{{ site.title }}</h1>
         <p style="font-size: 1.3em; margin-bottom: 1.5em; color: #f0f0f0; text-shadow: 1px 1px 6px rgba(0,0,0,0.8);">{{ site.bio }}</p>
@@ -18,7 +18,7 @@ layout: default
 <!-- Сетка маленьких фотографий с кнопкой скачивания каждого кадра -->
 <div id="main">
     {% for file in site.static_files %}
-        {% if file.path contains 'images/fulls' and file.name != 'cover.jpg' %}
+        {% if file.path contains 'images/fulls' and file.name != 'cover.jpeg' %}
             {% assign filename = file.name | split: '.' | first %}
             <article class="thumb">
                 <a href="{{ site.baseurl }}{{ file.path }}" class="image">
@@ -34,10 +34,6 @@ layout: default
         {% endif %}
     {% endfor %}
 </div>
----
-layout: default
----
-
 <!-- Wrapper -->
 <div id="wrapper">
 
