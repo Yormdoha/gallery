@@ -15,81 +15,84 @@ layout: default
         </nav>
     </header>
 
-    <!-- Стили визуальных эффектов -->
+    <!-- Стили: кнопка в правом нижнем углу и оптимизация для мобильных -->
     <style>
-        /* Плавное появление элементов при загрузке */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            min-height: 380px;
+            background-color: #222;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .hero-banner, article.thumb {
-            animation: fadeInUp 0.7s ease-out forwards;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 800px;
+            text-align: center;
         }
 
-        /* Интерактивная кнопка скачивания с подсветкой при наведении */
-        .btn-gdrive {
+        /* Кнопка в правом нижнем углу баннера */
+        .btn-gdrive-corner {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 3;
             background-color: #ffffff;
             color: #222222 !important;
             font-weight: bold;
-            padding: 14px 28px;
+            padding: 10px 20px;
             border-radius: 30px;
             text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            font-size: 1.05em;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            font-size: 0.95em;
+            transition: background-color 0.2s ease, transform 0.2s ease;
         }
 
-        .btn-gdrive:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 8px 25px rgba(255,255,255,0.4);
-            background-color: #f8f9fa;
+        .btn-gdrive-corner:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.03);
         }
 
-        /* Эффект приподнимания и увеличения карточек фотографий при наведении */
-        article.thumb {
-            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease !important;
-            border-radius: 8px;
-            overflow: hidden;
+        /* Адаптация для мобильных экранов */
+        @media screen and (max-width: 480px) {
+            .hero-banner {
+                min-height: 320px;
+            }
+            .btn-gdrive-corner {
+                bottom: 12px;
+                right: 12px;
+                padding: 8px 14px;
+                font-size: 0.85em;
+            }
         }
 
-        article.thumb:hover {
-            transform: translateY(-6px) scale(1.02);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6) !important;
-            z-index: 5;
-        }
-
-        /* Настройка фокусировки кадрирования (чтобы не резать лица) */
+        /* Фиксированное кадрирование без зависания сенсорного свайпа */
         article.thumb > .image {
             background-position: center 15% !important;
             background-size: cover !important;
-            transition: transform 0.5s ease !important;
-        }
-
-        article.thumb:hover > .image {
-            transform: scale(1.05);
         }
     </style>
 
-    <!-- Главный баннер-обложка (чистый, без размытого фона) -->
-    <section class="hero-banner" style="position: relative; width: 100%; min-height: 420px; background-color: #222; border-radius: 12px; overflow: hidden; margin-bottom: 2em; display: flex; align-items: center; justify-content: center; text-align: center;">
+    <!-- Главный баннер-обложка -->
+    <section class="hero-banner">
         <img src="{{ site.baseurl }}/images/fulls/cover.jpeg" onerror="this.src='{{ site.baseurl }}/images/fulls/cover.jpg'" alt="Cover" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; filter: brightness(0.6);" />
         
-        <div style="position: relative; z-index: 2; padding: 30px; max-width: 800px;">
-            <h1 style="font-size: 2.6em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 10px rgba(0,0,0,0.9);">{{ site.title }}</h1>
-            <p style="font-size: 1.25em; margin-bottom: 1.5em; color: #f0f0f0; text-shadow: 1px 1px 8px rgba(0,0,0,0.9);">{{ site.bio }}</p>
-            
-            <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" class="btn-gdrive">
-                📥 Скачать все фото (Google Drive)
-            </a>
+        <div class="hero-content">
+            <h1 style="font-size: 2.5em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 10px rgba(0,0,0,0.9);">{{ site.title }}</h1>
+            <p style="font-size: 1.2em; margin: 0; color: #f0f0f0; text-shadow: 1px 1px 8px rgba(0,0,0,0.9);">{{ site.bio }}</p>
         </div>
+
+        <!-- Кнопка в правом нижнем углу превью -->
+        <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" class="btn-gdrive-corner">
+            📥 Скачать все фото
+        </a>
     </section>
 
     <!-- Main (Галерея фотографий) -->
@@ -99,7 +102,7 @@ layout: default
             {% if file.path contains 'fulls' and lowercase_name != 'cover.jpeg' and lowercase_name != 'cover.jpg' and lowercase_name != 'cover.png' %}
                 {% assign filename = file.name | split: '.' | first %}
                 <article class="thumb">
-                    <a href="{{ site.baseurl }}{{ file.path }}" class="image"><img src="{{ site.baseurl }}/images/thumbs/{{ file.name }}" alt="" /></a>
+                    <a href="{{ site.baseurl }}{{ file.path }}" class="image"><img src="{{ site.baseurl }}/images/thumbs/{{ file.name }}" alt="" data-name="{{ file.name }}" /></a>
                     <h2>{{ filename }}</h2>
                     <p></p>
                 </article>
