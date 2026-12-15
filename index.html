@@ -15,7 +15,7 @@ layout: default
         </nav>
     </header>
 
-    <!-- Стили: кнопка в правом нижнем углу и оптимизация для мобильных -->
+    <!-- Стили: кнопка в правом нижнем углу и зазоры между фотографиями -->
     <style>
         .hero-banner {
             position: relative;
@@ -60,10 +60,30 @@ layout: default
             transform: scale(1.03);
         }
 
-        /* Адаптация для мобильных экранов */
+        /* Зазоры между карточками фотографий */
+        #main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 10px 0;
+        }
+
+        article.thumb {
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 0 !important;
+        }
+
+        /* Настройка кадрирования без срезания верха */
+        article.thumb > .image {
+            background-position: center 15% !important;
+            background-size: cover !important;
+        }
+
+        /* Адаптация для мобильных устройств */
         @media screen and (max-width: 480px) {
             .hero-banner {
-                min-height: 320px;
+                min-height: 300px;
             }
             .btn-gdrive-corner {
                 bottom: 12px;
@@ -71,12 +91,9 @@ layout: default
                 padding: 8px 14px;
                 font-size: 0.85em;
             }
-        }
-
-        /* Фиксированное кадрирование без зависания сенсорного свайпа */
-        article.thumb > .image {
-            background-position: center 15% !important;
-            background-size: cover !important;
+            #main {
+                gap: 8px;
+            }
         }
     </style>
 
@@ -89,13 +106,12 @@ layout: default
             <p style="font-size: 1.2em; margin: 0; color: #f0f0f0; text-shadow: 1px 1px 8px rgba(0,0,0,0.9);">{{ site.bio }}</p>
         </div>
 
-        <!-- Кнопка в правом нижнем углу превью -->
         <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" class="btn-gdrive-corner">
             📥 Скачать все фото
         </a>
     </section>
 
-    <!-- Main (Галерея фотографий) -->
+    <!-- Main (Галерея с сохранением свайпа и легкого закрытия) -->
     <div id="main">
         {% for file in site.static_files %}
             {% assign lowercase_name = file.name | downcase %}
