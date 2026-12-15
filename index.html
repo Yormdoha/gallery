@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<!-- Баннер сверху с кнопкой Google Drive -->
+<!-- 1. Главный баннер-обложка -->
 <section class="hero-banner" style="position: relative; width: 100%; min-height: 400px; background: url('{{ site.baseurl }}/images/fulls/cover.jpeg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; margin-bottom: 2em; border-radius: 8px; box-shadow: inset 0 0 0 2000px rgba(0,0,0,0.4);">
     <div style="padding: 20px; max-width: 800px;">
         <h1 style="font-size: 2.5em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">{{ site.title }}</h1>
@@ -14,10 +14,18 @@ layout: default
     </div>
 </section>
 
-<!-- Оригинальная галерея Shots без изменений -->
+<!-- 2. Сетка фотографий без обрезки верха -->
+<style>
+    article.thumb > .image {
+        background-size: contain !important;
+        background-color: #1a1a1a;
+    }
+</style>
+
 <div id="main">
     {% for file in site.static_files %}
-        {% if file.path contains 'images/fulls' and file.name != 'cover.jpeg' and file.name != 'cover.jpg' %}
+        {% assign lowercase_name = file.name | downcase %}
+        {% if file.path contains 'images/fulls' and lowercase_name != 'cover.jpeg' and lowercase_name != 'cover.jpg' and lowercase_name != 'cover.png' %}
             {% assign filename = file.name | split: '.' | first %}
             <article class="thumb">
                 <a href="{{ site.baseurl }}{{ file.path }}" class="image"><img src="{{ site.baseurl }}/images/thumbs/{{ file.name }}" alt="" /></a>
@@ -27,13 +35,3 @@ layout: default
         {% endif %}
     {% endfor %}
 </div>
-    <!-- Header -->
-    <header id="header">
-        <h1><a href="index.html"><strong>{{ site.header.title }}</strong> {{ site.header.subtitle }}</a></h1>
-        <link rel="icon" href="./assets/cam.png" type="image/png">
-        <nav>
-            <ul>
-                <li><a href="#footer" class="icon fa-info-circle">О нас</a></li>
-            </ul>
-        </nav>
-    </header>
