@@ -25,19 +25,84 @@
             bgOpacity: 0.95,
             showHideAnimationType: 'fade',
 
-            // Увеличение колёсиком мыши
             wheelToZoom: true,
-
-            // Закрытие вертикальным свайпом
             closeOnVerticalDrag: true,
 
-            // Анимация открытия и закрытия
-            showAnimationDuration: 300,
-            hideAnimationDuration: 300
+            showAnimationDuration: 350,
+            hideAnimationDuration: 300,
+
+            zoom: true
         });
 
         lightbox.init();
+
+        // Компактная кнопка масштабирования
+        lightbox.on('uiRegister', function() {
+            lightbox.pswp.ui.registerElement({
+                name: 'custom-zoom',
+                order: 9,
+                isButton: true,
+                title: 'Увеличить фотографию',
+                html: '<span class="custom-zoom-icon">+</span>',
+                onClick: (event, el, pswp) => {
+                    if (pswp.currSlide && pswp.currSlide.isZoomedIn) {
+                        pswp.zoomTo(
+                            pswp.currSlide.zoomLevels.initial,
+                            { x: pswp.viewportSize.x / 2, y: pswp.viewportSize.y / 2 },
+                            300
+                        );
+                    } else {
+                        pswp.zoomTo(
+                            pswp.currSlide.zoomLevels.secondary,
+                            { x: pswp.viewportSize.x / 2, y: pswp.viewportSize.y / 2 },
+                            300
+                        );
+                    }
+                }
+            });
+        });
     </script>
+
+    <style>
+        .pswp__button--custom-zoom {
+            width: 38px !important;
+            height: 38px !important;
+            margin: 8px 8px 0 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            border-radius: 50% !important;
+            background: rgba(0, 0, 0, 0.18) !important;
+            opacity: 0.65;
+            transition: opacity 0.2s ease, background 0.2s ease;
+        }
+
+        .pswp__button--custom-zoom:hover {
+            opacity: 1;
+            background: rgba(0, 0, 0, 0.35) !important;
+        }
+
+        .custom-zoom-icon {
+            display: block;
+            color: white;
+            font-size: 23px;
+            font-weight: 300;
+            line-height: 38px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .pswp__button--custom-zoom {
+                width: 34px !important;
+                height: 34px !important;
+                margin: 6px 6px 0 0 !important;
+            }
+
+            .custom-zoom-icon {
+                font-size: 21px;
+                line-height: 34px;
+            }
+        }
+    </style>
 
 </body>
 </html>
