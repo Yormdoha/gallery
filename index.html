@@ -22,6 +22,7 @@ layout: default
     </header>
 
     <style>
+        /* Главный баннер */
         .hero-banner {
             position: relative;
             width: 100%;
@@ -43,6 +44,7 @@ layout: default
             text-align: center;
         }
 
+        /* Кнопка скачивания */
         .btn-gdrive-corner {
             position: absolute;
             bottom: 20px;
@@ -64,6 +66,7 @@ layout: default
             transform: scale(1.03);
         }
 
+        /* Отступы галереи */
         #main article.thumb {
             margin: 6px !important;
         }
@@ -73,7 +76,17 @@ layout: default
             background-size: cover !important;
         }
 
-        /* Адаптация мобильных устройств */
+        /* Настройки PhotoSwipe */
+        .pswp {
+            --pswp-bg: #000000;
+            --pswp-root-z-index: 100000;
+        }
+
+        .pswp__img {
+            object-fit: contain !important;
+        }
+
+        /* Мобильная адаптация */
         @media screen and (max-width: 480px) {
             .hero-banner {
                 min-height: 300px;
@@ -123,7 +136,7 @@ layout: default
 
     </section>
 
-    <!-- Галерея PhotoSwipe -->
+    <!-- Галерея фотографий -->
     <div id="main">
 
         {% for file in site.static_files %}
@@ -141,13 +154,11 @@ layout: default
                         data-pswp-width="600"
                         data-pswp-height="899"
                     >
-
                         <img
                             src="{{ site.baseurl }}/images/thumbs/{{ file.name }}"
                             alt="{{ filename }}"
                             data-name="{{ file.name }}"
                         />
-
                     </a>
 
                     <h2>{{ filename }}</h2>
@@ -166,7 +177,6 @@ layout: default
         <div class="inner split">
 
             <div>
-
                 <section>
                     <h2>{{ site.footer.name }}</h2>
                     <p>{{ site.footer.bio }}</p>
@@ -200,7 +210,6 @@ layout: default
                 <p class="copyright">
                     &copy; {{ site.author }}
                 </p>
-
             </div>
 
         </div>
