@@ -15,27 +15,94 @@ layout: default
         </nav>
     </header>
 
+    <!-- Стили визуальных эффектов -->
+    <style>
+        /* Плавное появление элементов при загрузке */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-banner, article.thumb {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        /* Эффект матового стекла (Glassmorphism) для текстового блока баннера */
+        .glass-card {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 800px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Интерактивная кнопка скачивания с подсветкой при наведении */
+        .btn-gdrive {
+            background-color: #ffffff;
+            color: #222222 !important;
+            font-weight: bold;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-size: 1.05em;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-gdrive:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.4);
+            background-color: #f8f9fa;
+        }
+
+        /* Эффект приподнимания и увеличения карточек фотографий при наведении */
+        article.thumb {
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease !important;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        article.thumb:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6) !important;
+            z-index: 5;
+        }
+
+        /* Настройка фокусировки кадрирования (чтобы не резать лица) */
+        article.thumb > .image {
+            background-position: center 15% !important;
+            background-size: cover !important;
+            transition: transform 0.5s ease !important;
+        }
+
+        article.thumb:hover > .image {
+            transform: scale(1.05);
+        }
+    </style>
+
     <!-- Главный баннер-обложка -->
-    <section class="hero-banner" style="position: relative; width: 100%; min-height: 380px; background-color: #222; border-radius: 8px; overflow: hidden; margin-bottom: 2em; display: flex; align-items: center; justify-content: center; text-align: center;">
-        <img src="{{ site.baseurl }}/images/fulls/cover.jpeg" onerror="this.src='{{ site.baseurl }}/images/fulls/cover.jpg'" alt="Cover" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; filter: brightness(0.65);" />
+    <section class="hero-banner" style="position: relative; width: 100%; min-height: 420px; background-color: #222; border-radius: 12px; overflow: hidden; margin-bottom: 2em; display: flex; align-items: center; justify-content: center; text-align: center;">
+        <img src="{{ site.baseurl }}/images/fulls/cover.jpeg" onerror="this.src='{{ site.baseurl }}/images/fulls/cover.jpg'" alt="Cover" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; filter: brightness(0.7);" />
         
-        <div style="position: relative; z-index: 2; padding: 20px; max-width: 800px;">
-            <h1 style="font-size: 2.5em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">{{ site.title }}</h1>
-            <p style="font-size: 1.2em; margin-bottom: 1.5em; color: #f0f0f0; text-shadow: 1px 1px 6px rgba(0,0,0,0.8);">{{ site.bio }}</p>
+        <div class="glass-card" style="position: relative; z-index: 2; margin: 20px;">
+            <h1 style="font-size: 2.6em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">{{ site.title }}</h1>
+            <p style="font-size: 1.25em; margin-bottom: 1.5em; color: #f0f0f0; text-shadow: 1px 1px 6px rgba(0,0,0,0.8);">{{ site.bio }}</p>
             
-            <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" style="background-color: #ffffff; color: #222222; font-weight: bold; padding: 12px 24px; border-radius: 30px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-size: 1em;">
+            <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" class="btn-gdrive">
                 📥 Скачать все фото (Google Drive)
             </a>
         </div>
     </section>
-
-    <!-- Настройка кадрирования: смещаем фокус наверх, чтобы не резать лица -->
-    <style>
-        article.thumb > .image {
-            background-position: center 15% !important;
-            background-size: cover !important;
-        }
-    </style>
 
     <!-- Main (Галерея фотографий) -->
     <div id="main">
