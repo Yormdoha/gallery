@@ -1,17 +1,21 @@
 # Base configs
+url: "https://yormdoha.github.io"
+baseurl: "/gallery"
+
 image_fulls_loc: "/images/fulls"
 image_thumbs_loc: "/images/thumbs"
 
 # UI configs
 title: "Свадебный Альбом"
 subtitle: "Самый счастливый день"
-author:  "Брат"
+author: "Брат"
+
 header:
- title: "Свадьба Юли и Андрея"
+  title: "Свадьба Юли и Андрея"
+
 footer:
- name: "С любовью ❤️"
- bio: "Свадебный фотоархив. Самые тёплые и трогательные моменты нашего праздника."
+  name: "С любовью ❤️"
+  bio: "Свадебный фотоархив. Самые тёплые и трогательные моменты нашего праздника."
+
 social_urls:
   telegram: "https://t.me/Mood_YULI"
-  baseurl: "/gallery"
-  url: "https://yormdoha.github.io"
