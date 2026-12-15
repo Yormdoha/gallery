@@ -6,7 +6,38 @@
 <body>
 
     {{ content }}
-    
+
     {% include footer.html %}
+
+    <!-- PhotoSwipe -->
+    <script type="module">
+        import PhotoSwipeLightbox from
+        'https://unpkg.com/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js';
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallery: '#main',
+            children: 'article.thumb a.image',
+
+            pswpModule: () => import(
+                'https://unpkg.com/photoswipe@5.4.4/dist/photoswipe.esm.min.js'
+            ),
+
+            bgOpacity: 0.95,
+            showHideAnimationType: 'fade',
+
+            // Увеличение колёсиком мыши
+            wheelToZoom: true,
+
+            // Закрытие вертикальным свайпом
+            closeOnVerticalDrag: true,
+
+            // Анимация открытия и закрытия
+            showAnimationDuration: 300,
+            hideAnimationDuration: 300
+        });
+
+        lightbox.init();
+    </script>
+
 </body>
 </html>
