@@ -1,43 +1,40 @@
-<!DOCTYPE HTML>
-<html>
-<head>
-    {% include header.html %}
-</head>
-<body>
+<!-- PhotoSwipe: плавное открытие и закрытие фотографий -->
+<script type="module">
 
-    {{ content }}
+    import PhotoSwipeLightbox from
+    'https://unpkg.com/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js';
 
-    {% include footer.html %}
+    const lightbox = new PhotoSwipeLightbox({
 
-    <!-- PhotoSwipe -->
-    <script type="module">
-        import PhotoSwipeLightbox from
-        'https://unpkg.com/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js';
+        gallery: '#main',
 
-        const lightbox = new PhotoSwipeLightbox({
-            gallery: '#main',
-            children: 'article.thumb a.image',
+        children: 'article.thumb a.image',
 
-            pswpModule: () => import(
-                'https://unpkg.com/photoswipe@5.4.4/dist/photoswipe.esm.min.js'
-            ),
+        pswpModule: () => import(
+            'https://unpkg.com/photoswipe@5.4.4/dist/photoswipe.esm.min.js'
+        ),
 
-            bgOpacity: 0.95,
-            showHideAnimationType: 'fade',
+        /* Плавная анимация */
+        showHideAnimationType: 'zoom',
 
-            // Увеличение колёсиком мыши
-            wheelToZoom: true,
+        /* Затемнение фона */
+        bgOpacity: 0.95,
 
-            // Закрытие вертикальным свайпом
-            closeOnVerticalDrag: true,
+        /* Продолжительность анимации */
+        showAnimationDuration: 400,
+        hideAnimationDuration: 350,
 
-            // Анимация открытия и закрытия
-            showAnimationDuration: 300,
-            hideAnimationDuration: 300
-        });
+        /* Увеличение колёсиком мыши */
+        wheelToZoom: true,
 
-        lightbox.init();
-    </script>
+        /* Закрытие вертикальным свайпом */
+        closeOnVerticalDrag: true,
 
-</body>
-</html>
+        /* Плавность перемещения */
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+
+    });
+
+    lightbox.init();
+
+</script>
