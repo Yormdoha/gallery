@@ -2,31 +2,81 @@
 layout: default
 ---
 
-<!-- 1. Главный баннер-обложка (с автоподхватом cover.jpeg и cover.jpg) -->
-<section class="hero-banner" style="position: relative; width: 100%; min-height: 380px; background-color: #222; border-radius: 8px; overflow: hidden; margin-bottom: 2em; display: flex; align-items: center; justify-content: center; text-align: center;">
-    <img src="{{ site.baseurl }}/images/fulls/cover.jpeg" onerror="this.src='{{ site.baseurl }}/images/fulls/cover.jpg'" alt="Cover" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; filter: brightness(0.65);" />
-    
-    <div style="position: relative; z-index: 2; padding: 20px; max-width: 800px;">
-        <h1 style="font-size: 2.5em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">{{ site.title }}</h1>
-        <p style="font-size: 1.2em; margin-bottom: 1.5em; color: #f0f0f0; text-shadow: 1px 1px 6px rgba(0,0,0,0.8);">{{ site.bio }}</p>
-        
-        <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" style="background-color: #ffffff; color: #222222; font-weight: bold; padding: 12px 24px; border-radius: 30px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-size: 1em;">
-            📥 Скачать все фото (Google Drive)
-        </a>
-    </div>
-</section>
+<!-- Wrapper -->
+<div id="wrapper">
 
-<!-- 2. Сетка фотографий (чистый код для возврата нижнего меню) -->
-<div id="main">
-    {% for file in site.static_files %}
-        {% assign lowercase_name = file.name | downcase %}
-        {% if file.path contains 'images/fulls' and lowercase_name != 'cover.jpeg' and lowercase_name != 'cover.jpg' and lowercase_name != 'cover.png' %}
-            {% assign filename = file.name | split: '.' | first %}
-            <article class="thumb">
-                <a href="{{ site.baseurl }}{{ file.path }}" class="image"><img src="{{ site.baseurl }}/images/thumbs/{{ file.name }}" alt="" /></a>
-                <h2>{{ filename }}</h2>
-                <p></p>
-            </article>
-        {% endif %}
-    {% endfor %}
+    <!-- Header (Шапка сайта) -->
+    <header id="header">
+        <h1><a href="{{ site.baseurl }}/"><strong>{{ site.header.title }}</strong> {{ site.header.subtitle }}</a></h1>
+        <nav>
+            <ul>
+                <li><a href="#footer" class="icon fa-info-circle">О нас</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Главный баннер-обложка -->
+    <section class="hero-banner" style="position: relative; width: 100%; min-height: 380px; background-color: #222; border-radius: 8px; overflow: hidden; margin-bottom: 2em; display: flex; align-items: center; justify-content: center; text-align: center;">
+        <img src="{{ site.baseurl }}/images/fulls/cover.jpeg" onerror="this.src='{{ site.baseurl }}/images/fulls/cover.jpg'" alt="Cover" style="position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; filter: brightness(0.65);" />
+        
+        <div style="position: relative; z-index: 2; padding: 20px; max-width: 800px;">
+            <h1 style="font-size: 2.5em; margin-bottom: 0.3em; color: #ffffff; text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">{{ site.title }}</h1>
+            <p style="font-size: 1.2em; margin-bottom: 1.5em; color: #f0f0f0; text-shadow: 1px 1px 6px rgba(0,0,0,0.8);">{{ site.bio }}</p>
+            
+            <a href="https://drive.google.com/drive/folders/14Cfk4-F2ZWbp3ZUR3qdTeNR3XGHwUe5c?usp=drive_link" target="_blank" style="background-color: #ffffff; color: #222222; font-weight: bold; padding: 12px 24px; border-radius: 30px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-size: 1em;">
+                📥 Скачать все фото (Google Drive)
+            </a>
+        </div>
+    </section>
+
+    <!-- Main (Галерея фотографий) -->
+    <div id="main">
+        {% for file in site.static_files %}
+            {% assign lowercase_name = file.name | downcase %}
+            {% if file.path contains 'fulls' and lowercase_name != 'cover.jpeg' and lowercase_name != 'cover.jpg' and lowercase_name != 'cover.png' %}
+                {% assign filename = file.name | split: '.' | first %}
+                <article class="thumb">
+                    <a href="{{ site.baseurl }}{{ file.path }}" class="image"><img src="{{ site.baseurl }}/images/thumbs/{{ file.name }}" alt="" /></a>
+                    <h2>{{ filename }}</h2>
+                    <p></p>
+                </article>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Footer (Нижнее меню) -->
+    <footer id="footer" class="panel">
+        <div class="inner split">
+            <div>
+                <section>
+                    <h2>{{ site.footer.name }}</h2>
+                    <p>{{ site.footer.bio }}</p>
+                    <p>{{ site.footer.github }}</p>
+                </section>
+                <section>
+                    <h2>Наш Telegram:</h2>
+                    <ul class="icons">
+                        {% if site.social_urls.telegram %}
+                            <li>
+                                <a href="{{ site.social_urls.telegram }}" class="icon fa-paper-plane" target="_blank">
+                                    <span class="label">Telegram</span>
+                                </a>
+                            </li>
+                        {% endif %}
+                        {% if site.social_urls.instagram %}
+                            <li>
+                                <a href="{{ site.social_urls.instagram }}" class="icon fa-instagram" target="_blank">
+                                    <span class="label">Instagram</span>
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </section>
+                <p class="copyright">
+                    &copy; {{ site.author }}
+                </p>
+            </div>
+        </div>
+    </footer>
+
 </div>
