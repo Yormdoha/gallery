@@ -5,7 +5,7 @@ image_thumbs_loc: "/images/thumbs"
 # UI configs
 title: "Свадебный Альбом"
 subtitle: "Самый счастливый день"
-author:  "Pushpinder Pal Singh"
+author:  "Брат"
 header:
  title: "Свадьба Юли и Андрея"
  subtitle: "Незабываемые моменты праздника"
@@ -15,3 +15,5 @@ footer:
 social_urls:
   instagram: "https://www.instagram.com/pushpinderpalsingh_/"
   telegram: "https://t.me/Mood_YULI"
+  baseurl: "/gallery"
+  url: "https://yormdoha.github.io"
