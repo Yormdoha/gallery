@@ -29,6 +29,14 @@ layout: default
         </div>
     </section>
 
+    <!-- Настройка кадрирования: смещаем фокус наверх, чтобы не резать лица -->
+    <style>
+        article.thumb > .image {
+            background-position: center 15% !important;
+            background-size: cover !important;
+        }
+    </style>
+
     <!-- Main (Галерея фотографий) -->
     <div id="main">
         {% for file in site.static_files %}
